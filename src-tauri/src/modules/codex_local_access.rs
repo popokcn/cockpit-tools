@@ -32216,7 +32216,7 @@ data: {"type":"response.completed","response":{"id":"resp_123","usage":{"input_t
         };
 
         let models = visible_codex_model_ids_for_api_key(&collection, &api_key, None);
-        for model in ["gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"] {
+        for model in ["gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.6-sol-wm"] {
             assert!(models.iter().any(|item| item == model));
         }
 
@@ -34212,6 +34212,7 @@ data: {"error":{"code":"server_error","type":"upstream","message":"stream aborte
 
         for model_id in [
             "gpt-5.6-sol",
+            "gpt-5.6-sol-wm",
             "gpt-5.6-terra",
             "gpt-5.6-luna",
             "gpt-5.3-codex",
@@ -34230,6 +34231,7 @@ data: {"error":{"code":"server_error","type":"upstream","message":"stream aborte
             default_codex_model_ids(),
             vec![
                 "gpt-5.6-sol",
+                "gpt-5.6-sol-wm",
                 "gpt-5.6-terra",
                 "gpt-5.6-luna",
                 "gpt-5.5",

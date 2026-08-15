@@ -1025,7 +1025,7 @@ mod tests {
     fn codex_5_6_models_preserve_official_reasoning_and_speed_capabilities() {
         assert_eq!(
             managed_codex_model_ids(),
-            vec!["gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"]
+            vec!["gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.6-sol-wm"]
         );
         let response = build_codex_client_models_response(&managed_codex_model_ids());
         let models = response
@@ -1035,6 +1035,7 @@ mod tests {
 
         for (slug, default_effort, supports_ultra) in [
             ("gpt-5.6-sol", "low", true),
+            ("gpt-5.6-sol-wm", "low", true),
             ("gpt-5.6-terra", "medium", true),
             ("gpt-5.6-luna", "medium", false),
         ] {
